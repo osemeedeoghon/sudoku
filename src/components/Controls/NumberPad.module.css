@@ -1,0 +1,43 @@
+.pad {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.key {
+  aspect-ratio: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: clamp(0.95rem, 4vw, 1.2rem);
+  font-weight: 600;
+  color: var(--user);
+  cursor: pointer;
+}
+
+.key:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.key:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.erase {
+  color: var(--text-muted);
+}
+
+@media (max-width: 380px) {
+  .pad {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .key {
+    aspect-ratio: auto;
+    height: 44px;
+  }
+}

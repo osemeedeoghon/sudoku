@@ -1,0 +1,65 @@
+.cell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+  font-size: clamp(1.1rem, 5vw, 1.6rem);
+  font-weight: 500;
+  caret-color: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 80ms ease;
+}
+
+/* Remove the right/bottom edge on the last column/row (the board frame draws it). */
+.cell:nth-child(9n) {
+  border-right: 0;
+}
+.cell:nth-child(n + 73) {
+  border-bottom: 0;
+}
+
+.boxRight {
+  border-right: 2px solid var(--border-strong);
+}
+.boxBottom {
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.given {
+  color: var(--given);
+  font-weight: 700;
+}
+.user {
+  color: var(--user);
+}
+.solved {
+  color: var(--solved);
+}
+
+.peer {
+  background: var(--cell-peer);
+}
+.same {
+  background: var(--cell-same);
+}
+.selected {
+  background: var(--cell-selected);
+}
+
+.conflict {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.conflict.selected {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.cell:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}

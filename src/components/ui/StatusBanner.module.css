@@ -1,0 +1,84 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  animation: appear 160ms ease-out;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--surface);
+  margin-top: 1px;
+}
+
+.text {
+  flex: 1;
+  margin: 0;
+}
+
+.dismiss {
+  flex: none;
+  border: 0;
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.dismiss:hover {
+  opacity: 1;
+}
+
+.info {
+  background: var(--info-soft);
+}
+.info .icon {
+  background: var(--info);
+}
+
+.success {
+  background: var(--success-soft);
+}
+.success .icon {
+  background: var(--success);
+}
+
+.warning {
+  background: var(--warning-soft);
+}
+.warning .icon {
+  background: var(--warning);
+}
+
+.error {
+  background: var(--danger-soft);
+}
+.error .icon {
+  background: var(--danger);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}
